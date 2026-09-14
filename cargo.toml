@@ -8,6 +8,7 @@ members = [
     # "engine",
     # "sound",
     # "input",
+    "util",
     "tests",
 ]
 
@@ -26,3 +27,4 @@ fern = "0.7"
 anyhow = "1.0"
 thiserror = "2.0"
 glam = "0.32"
+rayon = "1.11"

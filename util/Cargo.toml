@@ -1,0 +1,12 @@
+[package]
+name = "util"
+version = "0.0.0"
+edition = "2024"
+
+[dependencies]
+log.workspace = true
+fern.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+
+# engine_core = { path = "../core" }

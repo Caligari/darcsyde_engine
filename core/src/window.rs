@@ -8,6 +8,7 @@ pub struct WindowSettings {
     pub width: u16, // does this need to be u32?
     pub height: u16,
     pub vsync: bool,
+    pub target_fps: f32,
 }
 
 impl Default for WindowSettings {
@@ -17,6 +18,7 @@ impl Default for WindowSettings {
             width: 1280,
             height: 720,
             vsync: true,
+            target_fps: 60.0,
         }
     }
 }
