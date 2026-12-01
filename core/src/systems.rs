@@ -4,10 +4,10 @@ use crate::{Resource, world::World};
 
 /// Something which can be passed to a System function as a parameter
 #[allow(dead_code)]
-pub trait SystemParameter {
-    type Item<'a>; // what the function will use
+pub trait SystemParameter<Item> {
+    // type Item<'a>; // what the function will use
 
-    fn retrieve(world: &World) -> Self::Item<'_>;
+    fn retrieve(world: &World) -> &Item;
 }
 
 // A Read Only Resource
@@ -21,10 +21,10 @@ impl<T> Deref for ReadOnlyResource<'_, T> {
     }
 }
 
-impl<T: Resource> SystemParameter for ReadOnlyResource<'_, T> {
-    type Item<'a> = &'a T;
+impl<T: Resource> SystemParameter<T> for ReadOnlyResource<'_, T> {
+    // type Item<'a> = &'a T;
 
-    fn retrieve(world: &World) -> Self::Item<'_> {
+    fn retrieve(world: &World) -> &T {
         // should return an Err?
         world
             .get_resource::<T>()
@@ -32,22 +32,28 @@ impl<T: Resource> SystemParameter for ReadOnlyResource<'_, T> {
     }
 }
 
-// A System function
-#[allow(dead_code)]
-pub trait System: Send + Sync + 'static {
+// !! This is disconnected from the definitions below
+pub trait System: Send + Sync {
     fn run(&mut self, world: &World);
 }
 
-impl<F, Param> System for F
+// A System function
+#[allow(dead_code)]
+pub trait Sys<Param, Item>: Send + Sync {
+    fn run(&mut self, world: &World);
+}
+
+impl<F, Param, Item> System for F
 where
-    Param: SystemParameter,
-    F: FnMut(Param::Item<'_>) + Send + Sync,
+    Param: SystemParameter<Item>,
+    F: FnMut(&Item) + Send + Sync,
+    Item: Resource,
 {
     fn run(&mut self, world: &World) {
         // fetch data
         let data = Param::retrieve(world);
 
-        // call functtion
+        // call function
         (self)(data);
     }
 }
