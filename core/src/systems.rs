@@ -38,16 +38,16 @@ pub trait System: Send + Sync + 'static {
     fn run(&mut self, world: &World);
 }
 
-// impl<F, Param> System for F
-// where
-//     Param: SystemParameter,
-//     F: FnMut(Param::Item<'_>) + Send + Sync,
-// {
-//     fn run(&mut self, world: &World) {
-//         // fetch data
-//         let data = Param::retrieve(world);
+impl<F, Param> System for F
+where
+    Param: SystemParameter,
+    F: FnMut(Param::Item<'_>) + Send + Sync,
+{
+    fn run(&mut self, world: &World) {
+        // fetch data
+        let data = Param::retrieve(world);
 
-//         // call functtion
-//         (self)(data);
-//     }
-// }
+        // call functtion
+        (self)(data);
+    }
+}
